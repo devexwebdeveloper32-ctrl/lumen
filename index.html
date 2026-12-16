@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="أحمد — مطور ويب يصنع تجارب رقمية واضحة ومفيدة.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LUMEN — Ahmad, Web Developer">
+  <meta property="og:description" content="A little light on what I build. Explore Ahmad's work by pulling the cord.">
+  <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 630'%3E%3Crect width='1200' height='630' fill='%23101014'/%3E%3Ctext x='600' y='330' fill='%23f8dca8' font-family='sans-serif' font-size='112' text-anchor='middle' letter-spacing='20'%3ELUMEN%3C/text%3E%3C/svg%3E">
+  <title>LUMEN — أحمد، مطور ويب</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23f6d79e' d='M20 31a12 12 0 1 1 24 0c0 5-3 8-6 12H26c-3-4-6-7-6-12Zm7 15h10v4H27zm2 6h6v3h-6zM31 3h2v8h-2zM8 16l2-2 6 6-2 2zm40 6-2-2 6-6 2 2z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="room" id="room">
+    <div class="room-grain" aria-hidden="true"></div>
+    <div class="ambient ambient--one" aria-hidden="true"></div>
+    <div class="ambient ambient--two" aria-hidden="true"></div>
+    <div class="beam" aria-hidden="true"></div>
+    <div class="dust" id="dust" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="wordmark" href="#room" aria-label="Lumen home"><span class="wordmark__mark">L</span>UMEN<span class="wordmark__dot">.</span></a>
+      <div class="topbar__controls">
+        <button class="utility-button" id="sound-toggle" type="button" aria-pressed="false" aria-label="Toggle sound">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg>
+          <span id="sound-label"></span>
+        </button>
+        <button class="language-button" id="language-toggle" type="button" aria-label="Switch language">EN</button>
+      </div>
+    </header>
+
+    <section class="stage" aria-label="Interactive portfolio lamp">
+      <div class="stage__scene">
+        <div class="lamp-halo" aria-hidden="true"></div>
+        <svg class="lamp" viewBox="0 0 360 470" role="img" aria-labelledby="lamp-title">
+          <title id="lamp-title">A glowing hanging lamp</title>
+          <defs>
+            <linearGradient id="shade" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#fff5dc"/>
+              <stop offset=".48" stop-color="#d8bd8c"/>
+              <stop offset="1" stop-color="#78674e"/>
+            </linearGradient>
+            <linearGradient id="stem" x1="0" x2="1">
+              <stop stop-color="#70604a"/>
+              <stop offset=".5" stop-color="#f2d8a8"/>
+              <stop offset="1" stop-color="#77664d"/>
+            </linearGradient>
+            <radialGradient id="bulb"><stop stop-color="#fffdf3"/><stop offset=".55" stop-color="#ffeab8"/><stop offset="1" stop-color="#e4b96c"/></radialGradient>
+            <filter id="bulb-glow" x="-250%" y="-250%" width="600%" height="600%">
+              <feGaussianBlur stdDeviation="8" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <ellipse class="lamp__ceiling" cx="180" cy="12" rx="43" ry="5"/>
+          <path class="lamp__chain" d="M180 16v118"/>
+          <path class="lamp__cap" d="M163 132h34l13 20h-60z"/>
+          <path class="lamp__shade" d="M145 151h70l70 112c7 12 1 25-13 25H88c-14 0-20-13-13-25z"/>
+          <path class="lamp__rim" d="M82 287c26 14 150 14 196 0"/>
+          <path class="lamp__inside" d="M153 284h54l-14 30h-26z"/>
+          <ellipse class="lamp__bulb" cx="180" cy="319" rx="18" ry="23" filter="url(#bulb-glow)"/>
+          <path class="lamp__bulb-neck" d="M173 338h14v10h-14z"/>
+          <path class="lamp__cord" d="M180 348v82"/>
+        </svg>
+        <button class="cord-handle" id="cord-handle" type="button" aria-label="Pull the lamp cord to change the light">
+          <span class="cord-handle__loop" aria-hidden="true"></span>
+          <span class="cord-handle__knob" aria-hidden="true"></span>
+        </button>
+        <div class="pull-hint" id="pull-hint"><span class="pull-hint__sparkle">✦</span><span id="hint-text"></span></div>
+        <div class="floor-glow" aria-hidden="true"></div>
+        <div class="floor-line" aria-hidden="true"></div>
+        <div class="scene-label"><span class="scene-label__line"></span><span id="scene-caption"></span></div>
+      </div>
+
+      <aside class="content-panel" id="content-panel" aria-live="polite" aria-atomic="true">
+        <div class="panel-topline"><span class="panel-index" id="panel-index"></span><span class="panel-kicker" id="panel-kicker"></span></div>
+        <div class="panel-scroll" id="panel-scroll" tabindex="0">
+          <div class="section-content" id="section-content"></div>
+        </div>
+        <div class="panel-footer">
+          <div class="color-navigation" id="color-navigation" role="group" aria-label="Choose a light color"></div>
+          <span class="section-count" id="section-count"></span>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="bottom-bar">
+      <span class="bottom-note" id="bottom-note"></span>
+      <span class="bottom-right"><span class="status-dot"></span><span id="bottom-status"></span></span>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
